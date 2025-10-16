@@ -8,30 +8,27 @@ on:
 jobs:
   train-model:
     runs-on: ubuntu-latest
-
     steps:
-    - name: 📦 Clonar repositorio
+    - name: Checkout
       uses: actions/checkout@v4
 
-    - name: 🐍 Configurar Python
+    - name: Setup Python
       uses: actions/setup-python@v5
       with:
         python-version: "3.9"
 
-    - name: ⚙️ Instalar dependencias
+    - name: Install deps
       run: |
         python -m pip install --upgrade pip
         pip install -r requirements.txt
+        pip install jupyter nbconvert
 
-    - name: 🤖 Ejecutar notebook de entrenamiento
+    - name: Run training notebook
       run: |
-        pip install jupyter
         jupyter nbconvert --to notebook --execute 01_train_pipeline.ipynb
 
-    - name: 📂 Subir artefactos del modelo
+    - name: Upload artifacts
       uses: actions/upload-artifact@v4
       with:
         name: modelo-refactorizacion
-        path: |
-          artifacts/
-          !artifacts/__pycache__/
+        path: artifacts/
